@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="INFINIX HZ" />
+  <title>INFINIX HZ — Gaming Optimization Suite</title>
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-surface: #090c0e;
+      --bg-card: #0e1317;
+      --bg-card-hover: #141b21;
+      --text-white: #ffffff;
+      --text-muted: #9aa7b2;
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.14);
+      --cyan-border: rgba(0, 240, 255, 0.45);
+      --white-border: rgba(255, 255, 255, 0.22);
+      --danger: #ff4757;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(0, 240, 255, 0.12), transparent 55%),
+        var(--bg-black);
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--white-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--text-white);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+    }
+
+    .brand-title span {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
+    }
+
+    .btn-install {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan-border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-install:hover,
+    .btn-install:active {
+      background: var(--cyan-soft);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    }
+
+    main {
+      padding: 18px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--white-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tool-card.open {
+      border-color: var(--cyan-border);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.12);
+    }
+
+    .tool-header {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--text-white);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .tool-header:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .tool-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .tool-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--white-border);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .tool-meta {
+      min-width: 0;
+    }
+
+    .tool-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .tool-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+
+    .tool-tag.neutral {
+      border-color: var(--white-border);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tool-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tool-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--white-border);
+      color: var(--text-muted);
+      background: var(--bg-black);
+    }
+
+    .status-pill.on {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .tool-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--cyan);
+    }
+
+    .tool-body {
+      display: none;
+      padding: 0 16px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tool-card.open .tool-body {
+      display: block;
+      padding-top: 16px;
+    }
+
+    .how-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .how-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .how-lead {
+      font-size: 13.5px;
+      color: var(--text-white);
+      margin-bottom: 14px;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .topic-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--cyan-border);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .topic-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 2px;
+    }
+
+    .topic-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .inner-control-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--white-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .switch-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #1a2229;
+      border: 1px solid var(--white-border);
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-white);
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    .toggle-switch input:checked + .slider {
+      background-color: var(--cyan-soft);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    }
+
+    .toggle-switch input:checked + .slider:before {
+      transform: translateX(24px);
+      background-color: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .restart-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-left: 2px solid var(--cyan);
+      padding-left: 10px;
+      margin-top: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .choice-btn {
+      background: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid var(--white-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--text-white);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+    }
+
+    select.select-input {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid var(--white-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    select.select-input:focus,
+    select.select-input.selected {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+
+    .btn-generate {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .btn-generate:hover {
+      background: rgba(0, 240, 255, 0.22);
+    }
+
+    .sensi-result {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: none;
+    }
+
+    .sensi-result.visible {
+      display: block;
+    }
+
+    .sensi-result-head {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .sensi-ranges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sensi-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+    }
+
+    .sensi-box-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sensi-box-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-white);
+      margin-top: 2px;
+    }
+
+    .sensi-extras {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+    }
+
+    .extra-pill {
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+    }
+
+    .extra-pill-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .extra-pill-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text-white);
+      margin-top: 2px;
+    }
+
+    .premium-card {
+      background: var(--bg-card);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .plan-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--white-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .plan-box.selected {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+    }
+
+    .plan-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .plan-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-top: 4px;
+    }
+
+    .plan-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--white-border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.06);
+      box-shadow: inset 0 2px 0 var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">HZ</div>
+        <div class="brand-title">INFINIX <span>HZ</span></div>
+      </div>
+      <button id="installBtn" class="btn-install" type="button">INSTALAR</button>
+    </header>
+
+    <main>
+      <section id="view-inicio" class="view active">
+        <div class="section-kicker">PAINEL PRINCIPAL</div>
+        <h1 class="section-heading">Ferramentas de Otimização</h1>
+        <p class="section-sub">Selecione uma ferramenta abaixo para abrir os ajustes e detalhes de funcionamento.</p>
+
+        <div class="tool-list" id="toolList">
+          <!-- 1. Gerador de Sensi -->
+          <article class="tool-card" data-tool="sensi">
+            <button class="tool-header" type="button" onclick="toggleCard('sensi')">
+              <div class="tool-left">
+                <div class="tool-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+                  </svg>
+                </div>
+                <div class="tool-meta">
+                  <div class="tool-title-row">
+                    <span class="tool-name">Gerador de Sensi</span>
+                    <span class="tool-tag">101–200</span>
+                  </div>
+                  <div class="tool-subtitle">Calibragem por sistema, marca, modelo e estilo</div>
+                </div>
+              </div>
+              <div class="tool-right">
+                <span class="status-pill" id="pill-sensi">INATIVO</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="tool-body">
+              <div class="inner-control-panel">
+                <div class="field-group">
+                  <span class="field-label">Sistema</span>
+                  <div class="option-grid">
+                    <button type="button" class="choice-btn" data-os="iPhone" onclick="selectOS('iPhone', this)">iPhone</button>
+                    <button type="button" class="choice-btn" data-os="Android" onclick="selectOS('Android', this)">Android</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="brandSelect">Marca</label>
+                  <select id="brandSelect" class="select-input" onchange="onBrandChange()">
+                    <option value="">Escolha uma marca</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="modelSelect">Modelo</label>
+                  <select id="modelSelect" class="select-input" onchange="onModelChange()">
+                    <option value="">Escolha um modelo</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label">Estilo de Mira</span>
+                  <div class="option-grid">
+                    <button type="button" class="choice-btn" data-style="Balanceada" onclick="selectStyle('Balanceada', this)">Balanceada</button>
+                    <button type="button" class="choice-btn" data-style="Alta" onclick="selectStyle('Alta', this)">Alta</button>
+                    <button type="button" class="choice-btn" data-style="Precisão" onclick="selectStyle('Precisão', this)">Precisão</button>
+                    <button type="button" class="choice-btn" data-style="Agressiva" onclick="selectStyle('Agressiva', this)">Agressiva</button>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-generate" onclick="generateSensi()">Gerar Sensibilidade</button>
+              </div>
+
+              <div id="sensiResult" class="sensi-result">
+                <div class="sensi-result-head" id="sensiResultTitle">Configuração Gerada</div>
+                <div class="sensi-ranges" id="sensiRanges"></div>
+                <div class="sensi-extras" id="sensiExtras"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Boneco Lento -->
+          <article class="tool-card" data-tool="boneco">
+            <button class="tool-header" type="button" onclick="toggleCard('boneco')">
+              <div class="tool-left">
+                <div class="tool-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="5" r="2" />
+                    <path d="M12 7v6l-3 5M12 13l3 5M8 10h8" />
+                  </svg>
+                </div>
+                <div class="tool-meta">
+                  <div class="tool-title-row">
+                    <span class="tool-name">Boneco Lento</span>
+                    <span class="tool-tag">PRO</span>
+                  </div>
+                  <div class="tool-subtitle">Controle de movimentação</div>
+                </div>
+              </div>
+              <div class="tool-right">
+                <span class="status-pill" id="pill-boneco">INATIVO</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="tool-body">
+              <div class="how-box">
+                <div class="how-label">COMO FUNCIONA</div>
+                <p class="how-lead">
+                  O Boneco Lento deixa os inimigos se movendo em câmera lenta na sua tela. Você tem facilidade de subir o capa porque os bonecos vão ficar mais lentos — o alvo demora mais para sair da sua mira.
+                </p>
+                <div class="topic-list">
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Inimigos mais lentos na sua tela</div>
+                      <div class="topic-desc">O boneco anda, vira e troca de posição devagar. Você vê o movimento chegando e acompanha com a mira sem esforço.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="8" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Capa muito mais fácil</div>
+                      <div class="topic-desc">Com o alvo quase parado na sua tela, sobra tempo pra subir a mira e fechar na cabeça no primeiro toque.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20a8 8 0 1 0-8-8" />
+                        <path d="M12 12l4-4" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Consistência de tiro</div>
+                      <div class="topic-desc">Menos alvo correndo = menos tiro perdido. O capa sai repetido, sem depender de sorte.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inner-control-panel">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Ativar Boneco Lento</div>
+                    <div class="switch-sub" id="sub-boneco">Toque para ligar</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-boneco" onchange="toggleToolState('boneco', this.checked)" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="restart-note">Para desativar 100% é obrigatório reiniciar o aparelho inteiro. Para aplicar ao ligar, reinicie também.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. FPS Boost -->
+          <article class="tool-card" data-tool="fps">
+            <button class="tool-header" type="button" onclick="toggleCard('fps')">
+              <div class="tool-left">
+                <div class="tool-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </div>
+                <div class="tool-meta">
+                  <div class="tool-title-row">
+                    <span class="tool-name">FPS Boost</span>
+                    <span class="tool-tag neutral">GRÁTIS</span>
+                  </div>
+                  <div class="tool-subtitle">Taxa de quadros</div>
+                </div>
+              </div>
+              <div class="tool-right">
+                <span class="status-pill" id="pill-fps">INATIVO</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="tool-body">
+              <div class="how-box">
+                <div class="how-label">COMO FUNCIONA</div>
+                <p class="how-lead">
+                  O FPS Boost prioriza o processamento de quadros em tempo real e alivia gargalos gráficos que causam engasgos durante trocas intensas de tiro, movimentação rápida e abertura de mapas com muitos jogadores.
+                </p>
+                <div class="topic-list">
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Redução de quedas bruscas de quadros</div>
+                      <div class="topic-desc">Mantém a entrega de frames mais estável em momentos de alta carga visual, evitando travamentos secos na hora do rush.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2" />
+                        <path d="M9 9h6v6H9z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Alívio de processos em segundo plano</div>
+                      <div class="topic-desc">Direciona mais fôlego de CPU e memória para o jogo ativo, reduzindo disputas de recurso durante a partida.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M2 12h20" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Fluidez visual contínua</div>
+                      <div class="topic-desc">Deixa a transição entre giro de câmera, pulo e mira mais limpa, facilitando o acompanhamento do adversário.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inner-control-panel">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Ativar FPS Boost</div>
+                    <div class="switch-sub" id="sub-fps">Toque para ligar</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-fps" onchange="toggleToolState('fps', this.checked)" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="restart-note">Para desativar 100% é obrigatório reiniciar o aparelho inteiro. Para aplicar ao ligar, reinicie também.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Hz Boost -->
+          <article class="tool-card" data-tool="hz">
+            <button class="tool-header" type="button" onclick="toggleCard('hz')">
+              <div class="tool-left">
+                <div class="tool-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" />
+                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                  </svg>
+                </div>
+                <div class="tool-meta">
+                  <div class="tool-title-row">
+                    <span class="tool-name">Hz Boost</span>
+                    <span class="tool-tag">PRO</span>
+                  </div>
+                  <div class="tool-subtitle">Frequência de atualização</div>
+                </div>
+              </div>
+              <div class="tool-right">
+                <span class="status-pill" id="pill-hz">INATIVO</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="tool-body">
+              <div class="how-box">
+                <div class="how-label">COMO FUNCIONA</div>
+                <p class="how-lead">
+                  O Hz Boost atua no alinhamento da taxa de atualização da tela para evitar que o painel reduza a frequência em momentos de calor, brilho ou pausa rápida, mantendo a resposta visual uniforme.
+                </p>
+                <div class="topic-list">
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 3" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Frequência de tela mais constante</div>
+                      <div class="topic-desc">Evita oscilações repentinas de hertz que deixam o arraste da tela pesado de um segundo para o outro.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v5" />
+                        <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6" />
+                        <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+                        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Sincronia entre toque e imagem</div>
+                      <div class="topic-desc">Melhora a sensação de continuidade quando você puxa a tela rapidamente para verificar costas ou laterais.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Menos sensação de borrão em giro rápido</div>
+                      <div class="topic-desc">Ajuda a manter os contornos do cenário legíveis mesmo em movimentos curtos e acelerados com o dedo.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inner-control-panel">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Ativar Hz Boost</div>
+                    <div class="switch-sub" id="sub-hz">Toque para ligar</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-hz" onchange="toggleToolState('hz', this.checked)" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="restart-note">Para desativar 100% é obrigatório reiniciar o aparelho inteiro. Para aplicar ao ligar, reinicie também.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Input Lag -->
+          <article class="tool-card" data-tool="inputlag">
+            <button class="tool-header" type="button" onclick="toggleCard('inputlag')">
+              <div class="tool-left">
+                <div class="tool-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 12h12M12 6v12" />
+                    <circle cx="12" cy="12" r="9" />
+                  </svg>
+                </div>
+                <div class="tool-meta">
+                  <div class="tool-title-row">
+                    <span class="tool-name">Input Lag</span>
+                    <span class="tool-tag">PRO</span>
+                  </div>
+                  <div class="tool-subtitle">Resposta de toque</div>
+                </div>
+              </div>
+              <div class="tool-right">
+                <span class="status-pill" id="pill-inputlag">INATIVO</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="tool-body">
+              <div class="how-box">
+                <div class="how-label">COMO FUNCIONA</div>
+                <p class="how-lead">
+                  O Input Lag foca na rapidez entre o instante em que seu dedo encosta no vidro e a resposta de mira ou disparo na tela, diminuindo atrasos perceptíveis em toques rápidos e curtos.
+                </p>
+                <div class="topic-list">
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Toque mais imediato no arraste</div>
+                      <div class="topic-desc">Reduz a sensação de atraso logo no início do movimento quando você puxa a mira para cima ou para o lado.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Precisão em micro-ajustes</div>
+                      <div class="topic-desc">Ajuda em movimentos curtos de correção na cabeça sem passar direto do ponto desejado.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Mais firmeza em trocação curta</div>
+                      <div class="topic-desc">Mantém o comando limpo mesmo quando você alterna entre correr, mirar, atirar e trocar de arma em sequência.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inner-control-panel">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Ativar Input Lag</div>
+                    <div class="switch-sub" id="sub-inputlag">Toque para ligar</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-inputlag" onchange="toggleToolState('inputlag', this.checked)" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="restart-note">Para desativar 100% é obrigatório reiniciar o aparelho inteiro. Para aplicar ao ligar, reinicie também.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Líquid Glass -->
+          <article class="tool-card" data-tool="liquid">
+            <button class="tool-header" type="button" onclick="toggleCard('liquid')">
+              <div class="tool-left">
+                <div class="tool-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  </svg>
+                </div>
+                <div class="tool-meta">
+                  <div class="tool-title-row">
+                    <span class="tool-name">Líquid Glass</span>
+                    <span class="tool-tag">PRO</span>
+                  </div>
+                  <div class="tool-subtitle">Deslizamento de tela</div>
+                </div>
+              </div>
+              <div class="tool-right">
+                <span class="status-pill" id="pill-liquid">INATIVO</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="tool-body">
+              <div class="how-box">
+                <div class="how-label">COMO FUNCIONA</div>
+                <p class="how-lead">
+                  O Líquid Glass busca deixar o deslize do dedo sobre a tela mais limpo e uniforme, reduzindo a sensação de atrito ou "tranco" durante arrastes longos e puxadas rápidas de mira.
+                </p>
+                <div class="topic-list">
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Arraste contínuo sem engasgo</div>
+                      <div class="topic-desc">Deixa o percurso do dedo mais linear do começo ao fim da puxada, evitando travadinhas no meio do caminho.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="7" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Subida de mira mais limpa</div>
+                      <div class="topic-desc">Ajuda a manter o controle da força do puxão em diferentes distâncias sem perder o ponto de referência.</div>
+                    </div>
+                  </div>
+                  <div class="topic-item">
+                    <div class="topic-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3v18M3 12h18" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="topic-title">Conforto mesmo com mão levemente úmida</div>
+                      <div class="topic-desc">Melhora a previsibilidade do toque em sessões longas de treino ou partidas ranqueadas.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inner-control-panel">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Ativar Líquid Glass</div>
+                    <div class="switch-sub" id="sub-liquid">Toque para ligar</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-liquid" onchange="toggleToolState('liquid', this.checked)" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="restart-note">Para desativar 100% é obrigatório reiniciar o aparelho inteiro. Para aplicar ao ligar, reinicie também.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-premium" class="view">
+        <div class="section-kicker">ACESSO COMPLETO</div>
+        <h2 class="section-heading">INFINIX HZ Premium</h2>
+        <p class="section-sub">Desbloqueie todos os módulos de calibração e ajuste fino no seu dispositivo.</p>
+
+        <div class="premium-card">
+          <div class="how-label">PLANOS DISPONÍVEIS</div>
+          <div class="plan-grid" id="planGrid">
+            <div class="plan-box" data-plan="Mensal" onclick="selectPlan('Mensal', this)">
+              <div class="plan-name">Plano Mensal</div>
+              <div class="plan-price">R$ 19,90</div>
+              <div class="plan-desc">Acesso completo por 30 dias</div>
+            </div>
+            <div class="plan-box" data-plan="Vitalício" onclick="selectPlan('Vitalício', this)">
+              <div class="plan-name">Plano Vitalício</div>
+              <div class="plan-price">R$ 49,90</div>
+              <div class="plan-desc">Acesso único sem mensalidade</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-generate" onclick="confirmPlan()">Selecionar Acesso</button>
+          <div class="feedback-msg" id="premiumFeedback"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button type="button" class="nav-btn active" id="nav-inicio" onclick="switchTab('inicio')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-premium" onclick="switchTab('premium')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <span>Premium</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const DEVICE_CATALOG = {
+      iPhone: {
+        "Apple": [
+          "iPhone XR", "iPhone XS", "iPhone XS Max",
+          "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max",
+          "iPhone SE (2ª geração)", "iPhone 12 mini", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max",
+          "iPhone 13 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max", "iPhone SE (3ª geração)",
+          "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max",
+          "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max",
+          "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max",
+          "iPhone 17", "iPhone 17 Air", "iPhone 17 Pro", "iPhone 17 Pro Max"
+        ]
+      },
+      Android: {
+        "Samsung": [
+          "Galaxy A03", "Galaxy A04s", "Galaxy A05", "Galaxy A05s", "Galaxy A06",
+          "Galaxy A12", "Galaxy A13", "Galaxy A14", "Galaxy A15", "Galaxy A16",
+          "Galaxy A23", "Galaxy A24", "Galaxy A25", "Galaxy A32", "Galaxy A33", "Galaxy A34", "Galaxy A35",
+          "Galaxy A52", "Galaxy A53", "Galaxy A54", "Galaxy A55",
+          "Galaxy M14", "Galaxy M23", "Galaxy M34", "Galaxy M54", "Galaxy M55",
+          "Galaxy S20 FE", "Galaxy S21 FE", "Galaxy S22", "Galaxy S22 Ultra",
+          "Galaxy S23", "Galaxy S23 FE", "Galaxy S23 Ultra",
+          "Galaxy S24", "Galaxy S24 FE", "Galaxy S24 Ultra",
+          "Galaxy S25", "Galaxy S25 Ultra"
+        ],
+        "Xiaomi": [
+          "Redmi 9A", "Redmi 10C", "Redmi 12", "Redmi 12C", "Redmi 13C", "Redmi 14C",
+          "Redmi Note 10S", "Redmi Note 11", "Redmi Note 12", "Redmi Note 12 Pro",
+          "Redmi Note 13", "Redmi Note 13 Pro", "Redmi Note 13 Pro+ 5G",
+          "Redmi Note 14", "Redmi Note 14 Pro", "Redmi Note 14 Pro+ 5G",
+          "POCO M5", "POCO M6 Pro", "POCO X5 5G", "POCO X6 5G", "POCO X6 Pro",
+          "POCO X7", "POCO X7 Pro", "POCO F5", "POCO F6", "POCO F6 Pro",
+          "Xiaomi 13T", "Xiaomi 14", "Xiaomi 14T Pro", "Xiaomi 15"
+        ],
+        "Motorola": [
+          "Moto G22", "Moto G23", "Moto G24", "Moto G24 Power",
+          "Moto G32", "Moto G34 5G", "Moto G52", "Moto G53 5G", "Moto G54 5G",
+          "Moto G62 5G", "Moto G73 5G", "Moto G84 5G", "Moto G85 5G",
+          "Edge 30 Neo", "Edge 40", "Edge 40 Neo", "Edge 50 Fusion", "Edge 50 Pro", "Edge 50 Ultra"
+        ],
+        "Infinix": [
+          "Hot 30", "Hot 30i", "Hot 40", "Hot 40i", "Hot 40 Pro",
+          "Hot 50", "Hot 50i", "Hot 50 Pro+",
+          "Note 30", "Note 30 5G", "Note 30 Pro",
+          "Note 40", "Note 40 5G", "Note 40 Pro", "Note 40X 5G",
+          "GT 10 Pro", "GT 20 Pro"
+        ],
+        "Realme": [
+          "Realme C33", "Realme C53", "Realme C55", "Realme C61", "Realme C63", "Realme C65", "Realme C67",
+          "Realme 10", "Realme 11x", "Realme 12", "Realme 12+", "Realme 12 Pro+",
+          "Realme 13 Pro+", "Realme GT 6", "Realme GT 6T"
+        ],
+        "ASUS": [
+          "ROG Phone 5", "ROG Phone 6", "ROG Phone 7", "ROG Phone 8", "ROG Phone 8 Pro", "ROG Phone 9"
+        ],
+        "OnePlus": [
+          "OnePlus Nord CE 3 Lite", "OnePlus Nord CE 4", "OnePlus Nord 4",
+          "OnePlus 11R", "OnePlus 12", "OnePlus 12R", "OnePlus 13"
+        ],
+        "Nothing": [
+          "Nothing Phone (1)", "Nothing Phone (2)", "Nothing Phone (2a)", "Nothing Phone (2a) Plus"
+        ]
+      }
+    };
+
+    const state = {
+      selectedOS: null,
+      selectedBrand: "",
+      selectedModel: "",
+      selectedStyle: null,
+      selectedPlan: null,
+      generationCount: 0
+    };
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById(`view-${tabName}`).classList.add("active");
+      document.getElementById(`nav-${tabName}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleCard(toolKey) {
+      const card = document.querySelector(`.tool-card[data-tool="${toolKey}"]`);
+      if (!card) return;
+      card.classList.toggle("open");
+    }
+
+    function toggleToolState(toolKey, isOn) {
+      const pill = document.getElementById(`pill-${toolKey}`);
+      const sub = document.getElementById(`sub-${toolKey}`);
+      if (pill) {
+        pill.textContent = isOn ? "ATIVO" : "INATIVO";
+        pill.classList.toggle("on", isOn);
+      }
+      if (sub) {
+        sub.textContent = isOn ? "Ligado (reinicie para aplicar)" : "Toque para ligar";
+      }
+    }
+
+    function selectOS(osName, btnEl) {
+      state.selectedOS = osName;
+      state.selectedBrand = "";
+      state.selectedModel = "";
+
+      document.querySelectorAll('[data-os]').forEach((b) => b.classList.remove("selected"));
+      if (btnEl) btnEl.classList.add("selected");
+
+      const brandSelect = document.getElementById("brandSelect");
+      const modelSelect = document.getElementById("modelSelect");
+      brandSelect.innerHTML = '<option value="">Escolha uma marca</option>';
+      modelSelect.innerHTML = '<option value="">Escolha um modelo</option>';
+      brandSelect.classList.remove("selected");
+      modelSelect.classList.remove("selected");
+
+      const brands = Object.keys(DEVICE_CATALOG[osName] || {});
+      brands.forEach((brand) => {
+        const opt = document.createElement("option");
+        opt.value = brand;
+        opt.textContent = brand;
+        brandSelect.appendChild(opt);
+      });
+    }
+
+    function onBrandChange() {
+      const brandSelect = document.getElementById("brandSelect");
+      const modelSelect = document.getElementById("modelSelect");
+      state.selectedBrand = brandSelect.value;
+      state.selectedModel = "";
+      brandSelect.classList.toggle("selected", Boolean(state.selectedBrand));
+
+      modelSelect.innerHTML = '<option value="">Escolha um modelo</option>';
+      modelSelect.classList.remove("selected");
+
+      if (!state.selectedOS || !state.selectedBrand) return;
+      const models = DEVICE_CATALOG[state.selectedOS][state.selectedBrand] || [];
+      models.forEach((model) => {
+        const opt = document.createElement("option");
+        opt.value = model;
+        opt.textContent = model;
+        modelSelect.appendChild(opt);
+      });
+    }
+
+    function onModelChange() {
+      const modelSelect = document.getElementById("modelSelect");
+      state.selectedModel = modelSelect.value;
+      modelSelect.classList.toggle("selected", Boolean(state.selectedModel));
+    }
+
+    function selectStyle(styleName, btnEl) {
+      state.selectedStyle = styleName;
+      document.querySelectorAll('[data-style]').forEach((b) => b.classList.remove("selected"));
+      if (btnEl) btnEl.classList.add("selected");
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h >>> 0);
+    }
+
+    function clampRange(val, min = 101, max = 200) {
+      return Math.max(min, Math.min(max, Math.round(val)));
+    }
+
+    function generateSensi() {
+      const os = state.selectedOS || "Android";
+      const brand = state.selectedBrand || (os === "iPhone" ? "Apple" : "Samsung");
+      const model = state.selectedModel || (os === "iPhone" ? "iPhone 15 Pro" : "Galaxy A55");
+      const style = state.selectedStyle || "Balanceada";
+
+      state.generationCount += 1;
+      const seedBase = hashString(`${os}|${brand}|${model}|${style}|${state.generationCount}|${Date.now()}`);
+
+      const styleOffset = {
+        "Precisão": -10,
+        "Balanceada": 0,
+        "Alta": 10,
+        "Agressiva": 18
+      }[style] || 0;
+
+      const baseCenter = 152 + styleOffset + ((seedBase % 29) - 14);
+      const geral = clampRange(baseCenter + (((seedBase >> 3) % 15) - 7));
+      const pontoVermelho = clampRange(geral - 6 + (((seedBase >> 6) % 13) - 6));
+      const mira2x = clampRange(geral + 4 + (((seedBase >> 9) % 15) - 7));
+      const mira4x = clampRange(geral + 9 + (((seedBase >> 12) % 15) - 7));
+      const awm = clampRange(118 + styleOffset + (((seedBase >> 15) % 25) - 12));
+      const olhadinha = clampRange(geral - 4 + (((seedBase >> 18) % 15) - 7));
+
+      const buttonSize = 42 + ((seedBase >> 4) % 27); // 42 a 68
+
+      const rangesEl = document.getElementById("sensiRanges");
+      const extrasEl = document.getElementById("sensiExtras");
+      const titleEl = document.getElementById("sensiResultTitle");
+      const resultEl = document.getElementById("sensiResult");
+
+      titleEl.textContent = `${os} • ${model} • ${style}`;
+
+      const items = [
+        ["Geral", geral],
+        ["Ponto Vermelho", pontoVermelho],
+        ["Mira 2x", mira2x],
+        ["Mira 4x", mira4x],
+        ["AWM", awm],
+        ["Olhadinha", olhadinha]
+      ];
+
+      rangesEl.innerHTML = items
+        .map(
+          ([label, val]) => `
+          <div class="sensi-box">
+            <div class="sensi-box-label">${label}</div>
+            <div class="sensi-box-val">${val}</div>
+          </div>`
+        )
+        .join("");
+
+      if (os === "iPhone") {
+        let cursorMovel = 65 + ((seedBase >> 7) % 81);
+        if (cursorMovel === 120) {
+          cursorMovel = 127;
+        }
+        extrasEl.innerHTML = `
+          <div class="extra-pill">
+            <div class="extra-pill-label">Cursor Móvel</div>
+            <div class="extra-pill-val">${cursorMovel}</div>
+          </div>
+          <div class="extra-pill">
+            <div class="extra-pill-label">Tamanho do Botão</div>
+            <div class="extra-pill-val">${buttonSize}%</div>
+          </div>`;
+      } else {
+        const dpi = 440 + ((seedBase >> 5) % 361); // 440 a 800
+        extrasEl.innerHTML = `
+          <div class="extra-pill">
+            <div class="extra-pill-label">DPI</div>
+            <div class="extra-pill-val">${dpi}</div>
+          </div>
+          <div class="extra-pill">
+            <div class="extra-pill-label">Tamanho do Botão</div>
+            <div class="extra-pill-val">${buttonSize}%</div>
+          </div>`;
+      }
+
+      resultEl.classList.add("visible");
+
+      const pill = document.getElementById("pill-sensi");
+      if (pill) {
+        pill.textContent = "GERADA";
+        pill.classList.add("on");
+      }
+    }
+
+    function selectPlan(planName, el) {
+      state.selectedPlan = planName;
+      document.querySelectorAll(".plan-box").forEach((b) => b.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      document.getElementById("premiumFeedback").textContent = "";
+    }
+
+    function confirmPlan() {
+      const fb = document.getElementById("premiumFeedback");
+      if (!state.selectedPlan) {
+        fb.textContent = "Escolha um plano acima para continuar.";
+        return;
+      }
+      fb.textContent = `Plano ${state.selectedPlan} selecionado no INFINIX HZ.`;
+    }
+
+    (function setupPWA() {
+      const manifestData = {
+        name: "INFINIX HZ",
+        short_name: "INFINIX HZ",
+        description: "Suíte de otimização e sensibilidade INFINIX HZ",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#000000",
+        theme_color: "#000000",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23000000'/%3E%3Ctext x='96' y='115' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='64' fill='%2300f0ff'%3EHZ%3C/text%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml"
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.getElementById("pwa-manifest-link");
+      if (manifestLink) manifestLink.href = manifestUrl;
+
+      if ("serviceWorker" in navigator) {
+        const swCode = `
+          const CACHE_NAME = "infinix-hz-v1";
+          self.addEventListener("install", (event) => {
+            self.skipWaiting();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(["./"]))
+            );
+          });
+          self.addEventListener("activate", (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener("fetch", (event) => {
+            if (event.request.method !== "GET") return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => cached || fetch(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("installBtn");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          alert("Para instalar o INFINIX HZ na tela inicial, abra o menu do navegador e toque em 'Adicionar à tela inicial'.");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
